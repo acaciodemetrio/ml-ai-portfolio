@@ -1,22 +1,22 @@
 # ml-ai-portfolio
 
-Roteiro e documentação para um portfólio em **Engenharia de ML (MLOps)** e **Engenharia de IA (LLMOps)** no GitHub.
+Roadmap and documentation for a **Machine Learning Engineering (MLOps)** and **AI Engineering (LLMOps)** portfolio on GitHub.
 
-## Conteúdo
+## Contents
 
-| Documento | Descrição |
-|-----------|-----------|
-| [GUIA-PORTFOLIO-MLE-AI.md](./GUIA-PORTFOLIO-MLE-AI.md) | Trilha completa (projetos P1, P2, P4, P5), stacks, métricas, ordem de execução e análise do vídeo *Build These 3 AI Projects to Get Hired in 2026* |
+| Document | Description |
+|----------|-------------|
+| [PORTFOLIO-MLE-AI-GUIDE.md](./PORTFOLIO-MLE-AI-GUIDE.md) | Full track (P1, P2, P4, P5), stacks, metrics, execution order, and notes on *Build These 3 AI Projects to Get Hired in 2026* |
 
-## Trilha (resumo)
+## Track (summary)
 
-1. **P4** — RAG com evals (híbrido, rerank, abstain, CI)
-2. **P5** — Agente com tools, guardrails e tracing
-3. **P2** — Pipeline E2E com drift e retreinamento
-4. **P1** — Inferência online com paridade train–serve
+1. **P4** — RAG with evals (hybrid retrieval, rerank, abstain, CI)
+2. **P5** — Agent with tools, guardrails, and tracing
+3. **P2** — E2E pipeline with drift and retraining
+4. **P1** — Online inference with train–serve parity
 
-Os repositórios de código de cada projeto devem ficar em `~/Projetos/github/` (identidade Git pessoal + chave SSH dedicada).
+Code repos for each project should live under `~/Projetos/github/` (personal Git identity + dedicated GitHub SSH key).
 
-## Licença
+## License
 
-Documentação sob [MIT](./LICENSE) salvo indicação contrária em artefatos futuros.
+Documentation is under [MIT](./LICENSE) unless stated otherwise in future artifacts.
