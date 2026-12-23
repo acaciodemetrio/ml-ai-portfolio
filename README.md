@@ -29,6 +29,8 @@ Hiring managers can tell when someone followed a template chatbot tutorial. This
 
 Full write-up: **[PORTFOLIO-MLE-AI-GUIDE.md](./PORTFOLIO-MLE-AI-GUIDE.md)** (architecture notes, stacks, phased deliverables, and alignment with [this portfolio video](https://www.youtube.com/watch?v=IGEGgAKtA-4)).
 
+Complementary reading and local-vs-cloud notes: **[LEARNING-RESOURCES.md](./LEARNING-RESOURCES.md)**.
+
 ---
 
 ## Project status
