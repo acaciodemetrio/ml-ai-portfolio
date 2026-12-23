@@ -361,7 +361,15 @@ Adjust if you prioritize tabular MLE (P2/P1 first).
 
 ---
 
-## 12. Practical next steps
+## 12. Capstone (P6) — personal / team assistant
+
+After **P4 + P5** (and ideally P2), you may compose them into a daily-use assistant—personal first, work pilot later. Not a movie “Jarvis”; a gated integration with separate personal vs corporate deployments.
+
+Full spec: **[CAPSTONE-ASSISTANT.md](./CAPSTONE-ASSISTANT.md)**.
+
+---
+
+## 13. Practical next steps
 
 - [ ] Choose **P4 theme** (curiosity or target company).
 - [ ] Create `portfolio-rag-eval` repo with section 3 skeleton.

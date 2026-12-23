@@ -41,8 +41,9 @@ Complementary reading and local-vs-cloud notes: **[LEARNING-RESOURCES.md](./LEAR
 | P5 | `portfolio-reliable-agent` _(planned)_ | Not started | Tool use, sandbox, tracing |
 | P2 | `portfolio-ml-pipeline` _(planned)_ | Not started | Scheduled ingest, MLflow, drift, retrain |
 | P1 | `portfolio-realtime-ml` _(planned)_ | Not started | Feature parity, FastAPI, ONNX optional |
+| P6 | `portfolio-personal-assistant` _(planned)_ | Blocked on P4+P5 | Capstone: compose prior projects; personal then work pilot |
 
-Repos will be linked here as they are created. Naming is intentional so each repo stays small and interview-friendly.
+Repos will be linked here as they are created. Capstone design: **[CAPSTONE-ASSISTANT.md](./CAPSTONE-ASSISTANT.md)**. Naming is intentional so each repo stays small and interview-friendly.
 
 ---
 
@@ -51,7 +52,8 @@ Repos will be linked here as they are created. Naming is intentional so each rep
 1. **P4** — Fast feedback loop; evals set the quality bar early.  
 2. **P5** — Reuse eval and tracing habits; add agent failure modes.  
 3. **P2** — Classical MLOps on live-ish data.  
-4. **P1** — Serving and infra; builds on P2 features/models.
+4. **P1** — Serving and infra; builds on P2 features/models.  
+5. **P6** — Personal/team assistant capstone (after P4 + P5; see [CAPSTONE-ASSISTANT.md](./CAPSTONE-ASSISTANT.md)).
 
 Targeting a **tabular MLE** role first? Reverse to **P2 → P1 → P4 → P5** (see the guide).
 
