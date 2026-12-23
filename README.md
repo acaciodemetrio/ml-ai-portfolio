@@ -1,22 +1,76 @@
 # ml-ai-portfolio
 
-Roadmap and documentation for a **Machine Learning Engineering (MLOps)** and **AI Engineering (LLMOps)** portfolio on GitHub.
+**Meta-repository for my ML Engineering and AI Engineering learning track on GitHub.**
 
-## Contents
+This repo does not ship production services. It is the **map**: goals, project order, evaluation criteria, and links to implementation repos as they land. The bar is “hireable portfolio work”—measured systems, documented failures, and clear trade-offs—not tutorial demos.
 
-| Document | Description |
-|----------|-------------|
-| [PORTFOLIO-MLE-AI-GUIDE.md](./PORTFOLIO-MLE-AI-GUIDE.md) | Full track (P1, P2, P4, P5), stacks, metrics, execution order, and notes on *Build These 3 AI Projects to Get Hired in 2026* |
+## GitHub About (short description)
 
-## Track (summary)
+Paste this in the repository **About** field on GitHub:
 
-1. **P4** — RAG with evals (hybrid retrieval, rerank, abstain, CI)
-2. **P5** — Agent with tools, guardrails, and tracing
-3. **P2** — E2E pipeline with drift and retraining
-4. **P1** — Online inference with train–serve parity
+```text
+Roadmap & docs for an MLOps + LLMOps portfolio: eval-driven RAG, agents, live-data pipelines, and real-time ML serving.
+```
 
-Code repos for each project should live under `~/Projetos/github/` (personal Git identity + dedicated GitHub SSH key).
+Suggested topics: `machine-learning` `mlops` `llm` `rag` `portfolio`
+
+---
+
+## Why this exists
+
+Hiring managers can tell when someone followed a template chatbot tutorial. This track is designed to show:
+
+| Skill | Project |
+|-------|---------|
+| Retrieval quality, citations, automated evals | **P4** — Eval-driven RAG |
+| Tools, guardrails, observability | **P5** — Reliable agent |
+| Time-aware ML, drift, retraining | **P2** — E2E pipeline with live data |
+| Train–serve parity, latency, serving | **P1** — Real-time inference |
+
+Full write-up: **[PORTFOLIO-MLE-AI-GUIDE.md](./PORTFOLIO-MLE-AI-GUIDE.md)** (architecture notes, stacks, phased deliverables, and alignment with [this portfolio video](https://www.youtube.com/watch?v=IGEGgAKtA-4)).
+
+---
+
+## Project status
+
+| ID | Repository | Status | Focus |
+|----|------------|--------|--------|
+| P4 | `portfolio-rag-eval` _(planned)_ | Not started | Hybrid retrieval, rerank, abstain, CI evals |
+| P5 | `portfolio-reliable-agent` _(planned)_ | Not started | Tool use, sandbox, tracing |
+| P2 | `portfolio-ml-pipeline` _(planned)_ | Not started | Scheduled ingest, MLflow, drift, retrain |
+| P1 | `portfolio-realtime-ml` _(planned)_ | Not started | Feature parity, FastAPI, ONNX optional |
+
+Repos will be linked here as they are created. Naming is intentional so each repo stays small and interview-friendly.
+
+---
+
+## Suggested build order
+
+1. **P4** — Fast feedback loop; evals set the quality bar early.  
+2. **P5** — Reuse eval and tracing habits; add agent failure modes.  
+3. **P2** — Classical MLOps on live-ish data.  
+4. **P1** — Serving and infra; builds on P2 features/models.
+
+Targeting a **tabular MLE** role first? Reverse to **P2 → P1 → P4 → P5** (see the guide).
+
+---
+
+## How to use this repo
+
+- Read the [guide](./PORTFOLIO-MLE-AI-GUIDE.md) once, then implement one project at a time.
+- Each code repo should own its own README (design doc, metrics, failure modes, `make test` / `make eval`).
+- Keep personal GitHub work under a dedicated dev setup (separate SSH key and identity) if you also use a corporate Git host for work.
+
+---
+
+## Author
+
+**Acacio Demetrio** — data & ML practitioner building production-minded portfolio projects.
+
+Questions or collab on an open repo: open an issue here or reach out via the contact on [my profile](https://github.com/acaciodemetrio).
+
+---
 
 ## License
 
-Documentation is under [MIT](./LICENSE) unless stated otherwise in future artifacts.
+Documentation in this repository is under the [MIT License](./LICENSE).
