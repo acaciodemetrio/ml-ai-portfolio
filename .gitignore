@@ -1,0 +1,11 @@
+.DS_Store
+.idea/
+.vscode/
+*.pyc
+__pycache__/
+.venv/
+venv/
+.env
+.env.*
+*.pem
+.python-version
