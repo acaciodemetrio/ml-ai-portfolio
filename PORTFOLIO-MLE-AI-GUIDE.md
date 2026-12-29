@@ -456,6 +456,8 @@ Adjust if you prioritize tabular MLE (P2/P1 first).
 3. **Biggest bug** (leakage, bad chunks, tool hallucination) and how you found it.
 4. **Cost/latency trade-offs** (especially P4/P5 and optional moderation).
 5. **What you would ship tomorrow** vs. what stayed as learning exercise.
+6. **Eval strategy:** golden set size, what runs in CI, a regression you caught, how agent evals differ from RAG evals (trajectory + safety).
+7. **Production-shaped data:** how you would add sanitized log-derived cases at work without PII in git (portfolio may use synthetic logs).
 
 ---
 
