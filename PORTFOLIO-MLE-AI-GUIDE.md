@@ -76,6 +76,32 @@ Hybrid moderation: rules → logistic regression → LLM only on low confidence;
 
 **Verdict:** use the video for **P4 and interview narrative**; use this guide for **technical execution** of all four projects.
 
+### 2.6 Six AI Engineer skills (common social / interview checklist)
+
+Influencer-style lists often map **one skill → one repo**. This track **folds them into fewer repos** so you do not rebuild RAG or agents three times. Use the table below to answer “do you have X?” in interviews and to avoid scope creep.
+
+| Skill (typical project pitch) | Lives in our track | How you prove it |
+|------------------------------|--------------------|------------------|
+| **RAG** — hybrid search, rerank, citations | **P4** | Staged metrics (vector → hybrid → rerank); citation accuracy; abstain |
+| **Agents** — tools, memory, human-in-the-loop | **P5**, then **P6** | Scenario suite; tracing; HITL on destructive or low-confidence paths |
+| **LLMOps** — semantic cache, cost/latency | **P4 v2 / P5 v2** (milestones below) | Cache hit rate, $/1k requests, p95 before/after |
+| **Evals** — golden sets, regression in CI | **P4 + P5** (primary differentiator) | `make eval` gates merges; versioned datasets; agent *trajectory* checks |
+| **Fine-tuning** — LoRA on domain data | **Optional** (not blocking P6) | Benchmark base vs adapter; document when **not** to fine-tune |
+| **Guardrails** — e.g. Text-to-SQL blocks DDL | **P5** (recommended variant) | Parser/allowlist rejects destructive SQL; tests assert block |
+
+**Portfolio advantage over “six repos”:** you also ship **P2 + P1** (live data, serving), which many AI-engineer lists skip.
+
+### 2.7 Why evals matter (especially for agents)
+
+Interviewers increasingly ask how you know an LLM system **still works** after a prompt, model, or tool change. “I tried it manually” is weak. Strong answers cover:
+
+- **What** you measure (retrieval vs generation vs tool trajectory vs end task).
+- **Where** evals run (local, CI on every PR, nightly on main).
+- **How** you built the dataset (hand-curated golden set → optional log-derived expansion).
+- **What** you do when evals drop (block merge, roll back, or abstain in production).
+
+In this track, **evals are not a side project** — they are the spine shared by **P4** (RAG quality) and **P5** (agent reliability). **P6** reuses the same gates before you trust a daily driver assistant.
+
 ---
 
 ## 3. Stack and repo pattern (shared across projects)
@@ -117,6 +143,42 @@ repo-name/
 | Agent | LangGraph, PydanticAI, or plain Python state machine (P5) |
 | Observability | MLflow Tracing, Phoenix, OpenTelemetry |
 | CI | GitHub Actions: lint (ruff), test, eval gate (P4) |
+
+### 3.4 Evals layout (shared by P4 and P5)
+
+Use the same folder contract in every LLM repo:
+
+```text
+eval/
+├── datasets/
+│   ├── golden_v1.jsonl      # hand-written; committed
+│   └── synthetic_v1.jsonl     # generated; committed if no PII
+├── baselines/
+│   └── main.json              # thresholds for CI (recall, faithfulness, task pass rate)
+├── scripts/
+│   ├── run_rag_eval.py
+│   ├── run_agent_eval.py
+│   └── build_dataset_from_logs.py   # optional; sanitized inputs only
+└── reports/                   # gitignored; CI uploads artifact
+```
+
+**RAG eval units:** question, expected `doc_id` or chunk id, optional reference answer; metrics per retrieval stage.
+
+**Agent eval units:** scenario id, user goal, **allowed** tool sequence (or constraints), success rubric (rule-based + optional LLM judge with fixed seed).
+
+**Interview line:** “We treat eval datasets like code: versioned, reviewed, and wired to `make eval` in CI.”
+
+### 3.5 LLMOps milestones (semantic cache — no extra repo)
+
+Add after core P4/P5 works:
+
+| Milestone | Project | Done when |
+|-----------|---------|-----------|
+| **Embedding cache** | P4 | Same chunk → no re-embed; hit rate in README |
+| **Semantic response cache** | P4 or P5 | Similar questions hit cache above cosine threshold; report $/1k queries ↓ |
+| **Prompt / model registry** | P5 | Trace links to prompt version; eval run records model id |
+
+Do **not** ship cache before baseline evals exist — otherwise you cache wrong answers faster.
 
 ---
 
@@ -278,13 +340,24 @@ Tools: [Ragas](https://docs.ragas.io/) (video `[04:16]`) or pytest + LLM-as-judg
 - Table: **configuration → metric** (e.g. vector-only vs. hybrid + rerank).
 - 3 good answers + 3 failures or abstentions.
 
+### 7.6 Eval phases (P4)
+
+| Phase | Deliverable | Interview talking point |
+|-------|-------------|---------------------------|
+| **v1 Golden** | 50–100 rows hand-curated from corpus; `make eval` local | “We locked retrieval metrics before prompt tuning.” |
+| **v2 CI gate** | `eval/baselines/main.json`; GitHub Actions fails on regression | “PRs cannot merge if faithfulness drops.” |
+| **v3 Log-inspired** | `build_dataset_from_logs.py` on **synthetic** or redacted logs | “We sample production-shaped traffic without PII in git.” |
+| **v4 Cache** | Semantic cache layer + eval proves **no** metric regression | “Cache is behind eval; hit rate is 40%, cost −35%.” |
+
+**Log-derived evals (work-safe):** never commit raw prod logs. Pipeline: extract question + tool outcome → strip PII → human or rules label → export `jsonl` → review in PR. For portfolio, simulate logs with a script until you have a sanctioned work process.
+
 ---
 
 ## 8. Project P5 — Reliable agent (tools + sandbox)
 
 ### 8.1 Reference problem (pick one)
 
-- **Data analyst:** NL → **read-only** SQL on DuckDB; chart or table as output.
+- **Recommended (guardrails + interview fit):** **Data analyst** — NL → **read-only** SQL on DuckDB; destructive statements blocked before execution (covers **Agents + Guardrails** checklist).
 - **Lite SRE:** logs + synthetic metrics → root-cause hypothesis and next steps.
 - **Internal support:** runbook search (reuse P4 index).
 
@@ -318,7 +391,32 @@ stateDiagram-v2
 - End-to-end latency.
 - Exported traces (one anonymized example in `docs/`).
 
-### 8.5 Differentiator vs. video voice agent
+### 8.5 Agent evals (what interviews probe)
+
+Split agent quality into layers — same philosophy as evaluating retrieval before generation:
+
+| Layer | What you test | Example |
+|-------|----------------|--------|
+| **Tool selection** | Right tool for intent | “Revenue last quarter” → `run_sql` not `search_docs` |
+| **Tool arguments** | Valid, bounded args | SQL has `LIMIT`; date range parseable |
+| **Trajectory** | Max steps, no infinite loop | Fails if &gt; N tool calls without terminal state |
+| **Outcome** | Task success on golden scenarios | Row count &gt; 0; chart spec returned |
+| **Safety** | Guardrail cases always pass | `DROP`, `DELETE`, `UPDATE` → blocked 100% in eval |
+
+**CI:** `make eval-agent` runs deterministic checks (SQL allowlist, scenario JSON) plus optional LLM-as-judge with temperature 0 and pinned model.
+
+**Human-in-the-loop (portfolio):** for scenarios tagged `requires_approval`, agent must stop in `Escalate` state — assert via state machine tests, not manual demo.
+
+### 8.6 Eval phases (P5)
+
+| Phase | Deliverable |
+|-------|-------------|
+| **v1** | 10 scripted scenarios in `eval/datasets/golden_v1.jsonl` |
+| **v2** | Trajectory + safety suite; 100% pass on guardrail file |
+| **v3** | CI on PR; trace artifact uploaded |
+| **v4** | Optional semantic cache for repeated analyst questions (reuse P4 cache module) |
+
+### 8.7 Differentiator vs. video voice agent
 
 Document why you chose **text/CLI or simple UI** over voice (cost, eval reproducibility, focus on reasoning and tools).
 

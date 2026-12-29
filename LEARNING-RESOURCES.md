@@ -19,6 +19,26 @@ Curated **complementary material** for each project. Use alongside [PORTFOLIO-ML
 
 ---
 
+## Evals (cross-cutting — RAG & agents; interview-heavy)
+
+| Resource | Focus |
+|----------|--------|
+| 📄 [hamel.dev](https://hamel.dev/blog/posts/evals/) — evals for AI products | Golden sets, CI, what *not* to measure |
+| 📄 Shreya Shankar — [agent evaluation essays](https://www.sh-reya.com/) | Trajectory evals, production discipline |
+| 📚 [DeepEval](https://docs.confident-ai.com/) | pytest-style LLM metrics (compare to Ragas) |
+| 📚 [Ragas](https://docs.ragas.io/) | RAG-focused faithfulness / context metrics |
+| 📄 [OpenAI — evals guide](https://platform.openai.com/docs/guides/evals) | Dataset design vocabulary |
+| 📄 [Anthropic — evaluating AI systems](https://www.anthropic.com/research) (browse eval-related posts) | Safety + capability framing |
+| 🔧 [Phoenix evals](https://docs.arize.com/phoenix) | Trace-linked eval experiments |
+
+**Practice:** maintain one **sanitized** `eval/README.md` in P4 and P5 explaining dataset provenance (hand-written vs synthetic vs log-inspired). Interviewers ask this often.
+
+**Optional fine-tuning (not required for track):** 📚 [Hugging Face PEFT / LoRA](https://huggingface.co/docs/peft) — only if you add optional LoRA milestone.
+
+**Semantic cache:** 📚 [GPTCache](https://github.com/zilliztech/GPTCache) or a minimal cosine-sim cache you own — measure hit rate and eval non-regression.
+
+---
+
 ## P4 — Eval-driven RAG
 
 ### Core concepts
@@ -87,6 +107,7 @@ Curated **complementary material** for each project. Use alongside [PORTFOLIO-ML
 
 - 🔧 Script **10–15 scenario tests** (happy path + tool failure + ambiguous request) before adding UI.
 - 🔧 Cap steps/tokens per session; log every tool call with latency.
+- 🔧 Add `eval/guardrails_sql.jsonl` with only destructive statements — expect 100% block before running.
 
 ---
 
